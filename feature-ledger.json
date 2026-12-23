@@ -1,0 +1,445 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "Bounded stream inputs and batches",
+    "contract": "CSV, JSON Lines and JSON arrays accept bounded local inputs and expose indexed rejects.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.CSV",
+        "expected": "CSV transformation and reject report match expected totals.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PIPELINE.JSON",
+        "expected": "JSON Lines and JSON array are accepted; malformed lines are isolated.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PIPELINE.BOUNDS",
+        "expected": "Malformed headers and oversized inputs are refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "Native data transformation",
+    "contract": "Thirsty-Lang validates each normalized row and computes exact integer-cent totals.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.CSV",
+        "expected": "Valid totals exactly match deterministic input.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "Parallel deterministic evaluation",
+    "contract": "A bounded host executor evaluates guest batches independently; commits retain row order.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.RESUME",
+        "expected": "Parallel and single-batch runs converge, including rejects.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "Runtime denial and failure rollback",
+    "contract": "Native grants gate sink and report; storage receipts share the data transaction.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.BOUNDS",
+        "expected": "Denied destination and invalid source leave no new file.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PIPELINE.ROLLBACK",
+        "expected": "Receipt error rolls back all pending writes and checkpoint change.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PIPELINE.REDACTION",
+        "expected": "Reject report omits raw input and wrong authority cannot inspect it.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "Checkpointed SQLite destination",
+    "contract": "Resume requires the same source bytes, policy and runtime; no repeated effects.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.RESUME",
+        "expected": "Completed resubmission does not duplicate rows.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.PIPELINE.DRIFT",
+        "expected": "Changed input for a job is rejected without database mutation.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "API sources and destinations",
+    "contract": "Unimplemented; no remote transport or synthetic remote fixture in this first reference.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.OPEN",
+        "expected": "Requires its own runtime implementation and evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "Database sources",
+    "contract": "Unimplemented; SQLite is an output adapter, not an input connector.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.OPEN",
+        "expected": "Requires its own runtime implementation and evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "Native async and unbounded ocean streams",
+    "contract": "Bounded host parallel processing is implemented; no native asynchronous pipeline scheduler or unbounded stream claimed.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.OPEN",
+        "expected": "Requires its own runtime implementation and evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DATAPIPELINE-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-data-pipeline",
+    "owner": "Thirsty",
+    "title": "Standalone file destination",
+    "contract": "Inspection can emit a structured report on stdout; no durable file sink beyond shell redirection.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "docs",
+        "ref": "1c89481d1c44f4c56a5cd787cc46b5900e320d5f",
+        "locator": "README.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.PIPELINE.OPEN",
+        "expected": "Requires its own runtime implementation and evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

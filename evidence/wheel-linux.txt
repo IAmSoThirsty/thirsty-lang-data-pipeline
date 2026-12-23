@@ -1,0 +1,31 @@
+Profile: linux-reference-wheel
+Host: Linux x86_64 / Python 3.12.16
+Source tag revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+Published wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Frozen corpus SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+PASS PROD.PIPELINE.CSV
+PASS PROD.PIPELINE.RESUME
+PASS PROD.PIPELINE.DRIFT
+PASS PROD.PIPELINE.JSON
+PASS PROD.PIPELINE.BOUNDS
+PASS PROD.PIPELINE.ROLLBACK
+PASS PROD.PIPELINE.REDACTION
+7/7 checks passed.
+
+Selected TL0925-C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed implementation file hashes:
+7cffa985debf1ff4a5f15ce8d16ea1fd98d0630eff5f50117b05d3ae4972617a  fixtures/sales.csv
+1f11485868bd3467c6d3bbc5e39948454d28ecea8bae1c8031c96e73ce50c7dd  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_pipeline/__init__.py
+7f08d5676763bc3bba430e099f84ba9ff73237e1d58728b9d1792169ffdb2e4e  src/tl_pipeline/cli.py
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_pipeline/runner.tarl
+afa420dad7edce7f0bf0a58bfe5132eeb71b4bbe3771bf20e3aabf08f04d9c08  src/tl_pipeline/transform.thirsty
+9154e417ab51ea6dbe7c03abe5836e9fad84d6bc9e69f37f0a15f763e9ddd2a8  tests/verify.py
+
+Scope: local sales fixtures on SQLite/Linux. Remote and native scheduler features are open.

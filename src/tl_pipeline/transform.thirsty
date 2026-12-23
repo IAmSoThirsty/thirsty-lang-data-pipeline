@@ -1,0 +1,32 @@
+module sales_ingest: governed
+import "thirst::json" as json
+
+glass verify(row) {
+    thirsty (not row.shape) { return {"row":row.row,"status":"reject","reason":"invalid_fields"} }
+    thirsty (not row.sku_valid) { return {"row":row.row,"status":"reject","reason":"invalid_sku"} }
+    thirsty (row.quantity < 1 or row.quantity > 10000) {
+        return {"row":row.row,"status":"reject","reason":"invalid_quantity"}
+    }
+    thirsty (row.unit_cents < 1 or row.unit_cents > 1000000) {
+        return {"row":row.row,"status":"reject","reason":"invalid_unit_cents"}
+    }
+    return {"row":row.row,"status":"ok","sku":row.sku,"quantity":row.quantity,
+        "unit_cents":row.unit_cents,"total_cents":row.quantity * row.unit_cents}
+}
+
+glass evaluate(req) {
+    thirsty (req.op == "inspect") {
+        thirsty (req.read) { return {"action":"inspect"} }
+        return {"action":"deny"}
+    }
+    thirsty (req.op != "ingest" or not req.write) { return {"action":"deny"} }
+    drink rows = []
+    for row in req.rows {
+        push(rows,verify(row))
+    }
+    return {"action":"ingest","rows":rows}
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(evaluate(json.parse(wire)))
